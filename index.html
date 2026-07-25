@@ -2,253 +2,50 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#063970">
-  <meta name="description" content="Biblioteca digital dos projetos do Curso de Contabilidade Professor Moreira.">
-  <title>Biblioteca Digital — Professor Moreira</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062f5f">
+  <meta name="description" content="Plataforma de estudos do Curso de Contabilidade Professor Moreira.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>CFC na Palma da Mão — Professor Moreira</title>
   <style>
-    :root{
-      --azul-900:#052b55; --azul-800:#063970; --azul-700:#07559b;
-      --azul-100:#eaf5ff; --branco:#fff; --texto:#172033; --muted:#627089;
-      --verde:#087f5b; --vermelho:#c92a2a; --borda:#dbe7f3;
-      --sombra:0 10px 30px rgba(5,43,85,.12);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0; color:var(--texto); background:#f4f8fc;
-      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    }
-    button,input,select{font:inherit}
-    a{text-decoration:none;color:inherit}
-    .hero{
-      background:linear-gradient(135deg,var(--azul-900),var(--azul-700));
-      color:#fff; padding:28px 16px 34px; text-align:center;
-      border-radius:0 0 28px 28px; box-shadow:var(--sombra);
-    }
-    .hero .marca{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-    .hero h1{font-size:clamp(1.65rem,6vw,2.7rem);margin:10px auto 8px;line-height:1.08;max-width:800px}
-    .hero p{margin:0 auto;max-width:720px;opacity:.9;line-height:1.5}
-    .contador{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-    .contador span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:9px 13px;border-radius:999px;font-weight:700}
-    .container{width:min(1180px,calc(100% - 24px));margin:18px auto 80px}
-    .painel{
-      position:sticky;top:8px;z-index:20;background:rgba(255,255,255,.96);
-      backdrop-filter:blur(12px);border:1px solid var(--borda);border-radius:20px;
-      box-shadow:var(--sombra);padding:12px;
-    }
-    .busca{display:grid;grid-template-columns:1fr auto;gap:8px}
-    .busca input{
-      width:100%;border:2px solid var(--borda);border-radius:14px;padding:14px 15px;
-      outline:none;background:#fff;color:var(--texto);
-    }
-    .busca input:focus{border-color:var(--azul-700);box-shadow:0 0 0 4px rgba(7,85,155,.1)}
-    .limpar{border:0;border-radius:14px;padding:0 16px;background:var(--azul-800);color:#fff;font-weight:800;cursor:pointer}
-    .filtros{display:flex;gap:8px;overflow:auto;padding:10px 1px 1px;scrollbar-width:thin}
-    .filtro{
-      flex:0 0 auto;border:1px solid var(--borda);background:#fff;color:var(--azul-900);
-      border-radius:999px;padding:9px 12px;font-size:.86rem;font-weight:750;cursor:pointer;
-    }
-    .filtro.ativo{background:var(--azul-800);color:#fff;border-color:var(--azul-800)}
-    .linha-info{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:22px 2px 12px}
-    .linha-info h2{font-size:1.12rem;margin:0}.linha-info small{color:var(--muted)}
-    .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-    .card{
-      background:#fff;border:1px solid var(--borda);border-radius:19px;padding:17px;
-      box-shadow:0 5px 18px rgba(5,43,85,.07);display:flex;flex-direction:column;min-height:230px;
-      transition:.18s ease;
-    }
-    .card:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
-    .topo-card{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-    .icone{width:43px;height:43px;border-radius:13px;background:var(--azul-100);display:grid;place-items:center;font-size:1.35rem}
-    .tag{font-size:.72rem;font-weight:850;color:var(--azul-800);background:var(--azul-100);padding:6px 8px;border-radius:999px}
-    .card h3{font-size:1.02rem;line-height:1.25;margin:13px 0 8px;overflow-wrap:anywhere}
-    .descricao{font-size:.88rem;color:var(--muted);line-height:1.45;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    .meta{font-size:.77rem;color:var(--muted);margin-top:auto;padding-top:8px}
-    .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
-    .btn{border-radius:12px;padding:10px 8px;text-align:center;font-size:.83rem;font-weight:850;border:1px solid var(--azul-800)}
-    .btn-site{background:var(--azul-800);color:#fff}.btn-repo{background:#fff;color:var(--azul-800)}
-    .btn-indisponivel{opacity:.55;pointer-events:none}
-    .estado{background:#fff;border:1px dashed var(--borda);border-radius:20px;padding:34px 18px;text-align:center;color:var(--muted)}
-    .spinner{width:38px;height:38px;border:4px solid #d9e8f6;border-top-color:var(--azul-700);border-radius:50%;margin:0 auto 14px;animation:girar .8s linear infinite}
-    @keyframes girar{to{transform:rotate(360deg)}}
-    .rodape{margin-top:30px;text-align:center;color:var(--muted);font-size:.83rem;line-height:1.5}
-    .topo-btn{position:fixed;right:16px;bottom:18px;width:48px;height:48px;border:0;border-radius:50%;background:var(--azul-800);color:#fff;font-size:1.2rem;box-shadow:var(--sombra);cursor:pointer}
-    @media(max-width:520px){
-      .hero{padding-top:22px}.container{width:min(100% - 16px,1180px)}
-      .painel{top:4px;border-radius:16px}.grade{grid-template-columns:1fr}
-      .card{min-height:215px}.acoes{grid-template-columns:1fr 1fr}
-    }
+    :root{--azul:#063970;--azul2:#0875c9;--azul3:#eaf5ff;--fundo:#f3f7fc;--texto:#172033;--muted:#68778e;--borda:#d9e6f2;--branco:#fff;--verde:#07835b;--sombra:0 14px 35px rgba(4,43,85,.14)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}button,input{font:inherit}a{text-decoration:none;color:inherit}
+    .hero{background:radial-gradient(circle at 80% 0,rgba(56,167,255,.55),transparent 32%),linear-gradient(135deg,#031f3d,#063970 54%,#0875c9);color:#fff;padding:22px 16px 42px;border-radius:0 0 34px 34px;box-shadow:var(--sombra)}
+    .hero-in{width:min(1180px,100%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{width:46px;height:46px;border-radius:15px;background:#fff;color:var(--azul);display:grid;place-items:center;font-size:1.45rem;box-shadow:0 8px 25px rgba(0,0,0,.16)}
+    .install{display:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer}
+    .hero-copy{padding:30px 0 4px;text-align:center}.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;opacity:.82}.hero h1{margin:10px auto 9px;font-size:clamp(1.9rem,7vw,3.45rem);line-height:1.02;max-width:820px}.hero p{margin:0 auto;max-width:720px;opacity:.9;line-height:1.5}.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:18px}.stat{padding:9px 13px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);border-radius:999px;font-weight:800;font-size:.88rem}
+    .wrap{width:min(1180px,calc(100% - 22px));margin:-20px auto 76px}.control{position:sticky;top:7px;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(13px);border:1px solid var(--borda);border-radius:20px;box-shadow:var(--sombra);padding:12px}.search{display:grid;grid-template-columns:1fr auto;gap:8px}.search input{width:100%;border:2px solid var(--borda);border-radius:14px;padding:14px 15px;outline:none}.search input:focus{border-color:var(--azul2);box-shadow:0 0 0 4px rgba(8,117,201,.1)}.clear{border:0;border-radius:14px;padding:0 16px;background:var(--azul);color:#fff;font-weight:900;cursor:pointer}.chips{display:flex;gap:8px;overflow:auto;padding:10px 1px 1px;scrollbar-width:thin}.chip{flex:0 0 auto;border:1px solid var(--borda);background:#fff;color:var(--azul);border-radius:999px;padding:9px 12px;font-size:.84rem;font-weight:850;cursor:pointer}.chip.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 3px 13px}.section-head h2{margin:0;font-size:1.22rem}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--borda);border-radius:21px;padding:17px;box-shadow:0 6px 20px rgba(5,43,85,.07);display:flex;flex-direction:column;min-height:238px;transition:.18s ease;overflow:hidden;position:relative}.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--azul),var(--azul2))}.card:hover{transform:translateY(-3px);box-shadow:var(--sombra)}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.icon{width:46px;height:46px;border-radius:14px;background:var(--azul3);display:grid;place-items:center;font-size:1.4rem}.tag{font-size:.7rem;font-weight:900;color:var(--azul);background:var(--azul3);padding:6px 8px;border-radius:999px;max-width:68%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card h3{font-size:1.03rem;line-height:1.27;margin:14px 0 8px;overflow-wrap:anywhere}.desc{font-size:.88rem;color:var(--muted);line-height:1.48;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:.76rem;color:var(--muted);margin-top:auto;padding-top:8px}.action{margin-top:13px}.study{display:block;width:100%;border-radius:13px;padding:12px 10px;text-align:center;background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;font-size:.9rem;font-weight:900;box-shadow:0 7px 17px rgba(6,57,112,.2)}.study:hover{filter:brightness(1.06)}.disabled{opacity:.52;pointer-events:none;background:#8292a6}.state{background:#fff;border:1px dashed var(--borda);border-radius:20px;padding:38px 18px;text-align:center;color:var(--muted)}.spinner{width:38px;height:38px;border:4px solid #d9e8f6;border-top-color:var(--azul2);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    footer{text-align:center;color:var(--muted);font-size:.84rem;line-height:1.55;margin-top:31px}.top{position:fixed;right:15px;bottom:17px;width:49px;height:49px;border:0;border-radius:50%;background:var(--azul);color:#fff;font-size:1.2rem;box-shadow:var(--sombra);cursor:pointer}
+    @media(max-width:540px){.hero{padding-top:15px}.brand span:last-child{font-size:.86rem}.logo{width:42px;height:42px}.hero-copy{padding-top:24px}.wrap{width:calc(100% - 14px)}.control{top:4px;border-radius:16px}.grid{grid-template-columns:1fr}.card{min-height:218px}.clear{padding:0 12px}.install{font-size:.76rem;padding:8px 9px}}
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="marca">Curso de Contabilidade</div>
-    <h1>Biblioteca Digital Professor Moreira</h1>
-    <p>Todos os projetos públicos organizados em um único índice, com pesquisa rápida e acesso direto.</p>
-    <div class="contador">
-      <span id="totalTopo">Carregando projetos…</span>
-      <span id="atualizacao">Atualização automática</span>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="painel" aria-label="Pesquisa e filtros">
-      <div class="busca">
-        <input id="pesquisa" type="search" placeholder="Pesquisar: auditoria, impairment, CPC 25…" autocomplete="off">
-        <button class="limpar" id="limpar" type="button">Limpar</button>
-      </div>
-      <div class="filtros" id="filtros"></div>
-    </section>
-
-    <div class="linha-info">
-      <h2 id="tituloLista">Todos os projetos</h2>
-      <small id="quantidadeLista"></small>
-    </div>
-
-    <section id="conteudo">
-      <div class="estado"><div class="spinner"></div>Buscando os repositórios públicos…</div>
-    </section>
-
-    <footer class="rodape">
-      Curso de Contabilidade Professor Moreira<br>
-      Índice alimentado automaticamente pelos repositórios públicos do GitHub.
-    </footer>
-  </main>
-
-  <button class="topo-btn" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
-
+<header class="hero"><div class="hero-in">
+  <div class="nav"><div class="brand"><div class="logo">🎓</div><span>Professor Moreira</span></div><button id="installBtn" class="install">📲 Instalar aplicativo</button></div>
+  <div class="hero-copy"><div class="eyebrow">Curso de Contabilidade</div><h1>CFC na Palma da Mão</h1><p>Sua biblioteca digital de questões, quizzes, simulados e materiais interativos.</p><div class="stats"><span class="stat" id="totalTop">Carregando projetos…</span><span class="stat" id="updated">Atualização automática</span></div></div>
+</div></header>
+<main class="wrap">
+  <section class="control" aria-label="Pesquisa e filtros"><div class="search"><input id="query" type="search" placeholder="Pesquisar: auditoria, impairment, CPC 27…" autocomplete="off"><button id="clear" class="clear">Limpar</button></div><div class="chips" id="chips"></div></section>
+  <div class="section-head"><h2 id="listTitle">Todos os projetos</h2><small id="listCount"></small></div>
+  <section id="content"><div class="state"><div class="spinner"></div>Organizando sua biblioteca…</div></section>
+  <footer><strong>Curso de Contabilidade Professor Moreira</strong><br>Conteúdo educacional organizado para estudo no celular, tablet e computador.</footer>
+</main>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
 <script>
-const USUARIO = "professormoreiracontabilidade-rgb";
-const API = `https://api.github.com/users/${USUARIO}/repos`;
-let repositorios = [];
-let categoriaAtiva = "Todos";
-let termo = "";
-
-const categorias = [
-  {nome:"Todos", icone:"📚", palavras:[]},
-  {nome:"CFC e Questões", icone:"🎯", palavras:["cfc","quest","quiz","simulado","exame","suficiencia"]},
-  {nome:"Contabilidade Geral", icone:"📘", palavras:["contabilidade-geral","contabil","balanco","patrimonial","lancamento","demonstra"]},
-  {nome:"Auditoria", icone:"🔎", palavras:["auditoria","audit"]},
-  {nome:"Impairment", icone:"📉", palavras:["impairment","recuperabilidade","desvalorizacao","tg-01","tg01"]},
-  {nome:"Depreciação e Imobilizado", icone:"🏭", palavras:["depreciacao","imobilizado","cpc-27","tg-27","cpc27"]},
-  {nome:"CPC, NBC e Normas", icone:"📖", palavras:["cpc","nbc","norma","estrutura-conceitual"]},
-  {nome:"Perícia Contábil", icone:"⚖️", palavras:["pericia","perito","nbc-pp","nbc-tp"]},
-  {nome:"Tributário", icone:"🏛️", palavras:["tribut","imposto","reforma","ibs","cbs"]},
-  {nome:"Custos", icone:"🧮", palavras:["custo","custeio","margem","absorcao","variavel"]},
-  {nome:"Treinamentos", icone:"🎓", palavras:["treinamento","aula","curso"]},
-  {nome:"Jogos e Atividades", icone:"🎮", palavras:["jogo","game","tetris","puzzle","flashcard"]},
-  {nome:"Outros", icone:"📂", palavras:[]}
-];
-
-function normalizar(texto=""){
-  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-}
-function obterCategoria(repo){
-  const alvo = normalizar(`${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")}`);
-  for(const cat of categorias.slice(1,-1)){
-    if(cat.palavras.some(p => alvo.includes(normalizar(p)))) return cat.nome;
-  }
-  return "Outros";
-}
-function iconeCategoria(nome){
-  return categorias.find(c=>c.nome===nome)?.icone || "📂";
-}
-function escapar(txt=""){
-  return txt.replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
-}
-function formatarData(data){
-  return new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(data));
-}
-async function carregarTodos(){
-  let pagina = 1, todos = [];
-  while(true){
-    const url = `${API}?type=owner&sort=updated&direction=desc&per_page=100&page=${pagina}`;
-    const resposta = await fetch(url,{headers:{"Accept":"application/vnd.github+json"}});
-    if(!resposta.ok) throw new Error(`GitHub respondeu com status ${resposta.status}`);
-    const lote = await resposta.json();
-    todos.push(...lote);
-    if(lote.length < 100) break;
-    pagina++;
-    if(pagina > 20) break;
-  }
-  return todos.filter(r=>!r.fork && !r.archived);
-}
-function criarFiltros(){
-  const counts = {};
-  categorias.forEach(c=>counts[c.nome]=0);
-  repositorios.forEach(r=>{counts.Todos++; counts[r.categoria]++});
-  document.getElementById("filtros").innerHTML = categorias
-    .filter(c=>c.nome==="Todos" || counts[c.nome]>0)
-    .map(c=>`<button class="filtro ${c.nome===categoriaAtiva?"ativo":""}" data-cat="${c.nome}">
-      ${c.icone} ${c.nome} (${counts[c.nome]})
-    </button>`).join("");
-  document.querySelectorAll(".filtro").forEach(btn=>btn.onclick=()=>{
-    categoriaAtiva=btn.dataset.cat; criarFiltros(); renderizar();
-  });
-}
-function siteDoRepo(r){
-  if(r.homepage && /^https?:\/\//i.test(r.homepage)) return {url:r.homepage, inferido:false};
-  if(r.has_pages) return {url:`https://${USUARIO}.github.io/${r.name}/`, inferido:false};
-  return null;
-}
-function renderizar(){
-  const t = normalizar(termo.trim());
-  const lista = repositorios.filter(r=>{
-    const categoriaOk = categoriaAtiva==="Todos" || r.categoria===categoriaAtiva;
-    const texto = normalizar(`${r.name} ${r.description||""} ${r.categoria} ${(r.topics||[]).join(" ")}`);
-    return categoriaOk && (!t || texto.includes(t));
-  });
-
-  document.getElementById("tituloLista").textContent = categoriaAtiva;
-  document.getElementById("quantidadeLista").textContent = `${lista.length} projeto${lista.length===1?"":"s"}`;
-
-  if(!lista.length){
-    document.getElementById("conteudo").innerHTML = `<div class="estado">Nenhum projeto encontrado com esses filtros.</div>`;
-    return;
-  }
-  const cards = lista.map(r=>{
-    const site = siteDoRepo(r);
-    const desc = r.description ? escapar(r.description) : "Projeto do Curso de Contabilidade Professor Moreira.";
-    return `<article class="card">
-      <div class="topo-card">
-        <div class="icone">${iconeCategoria(r.categoria)}</div>
-        <span class="tag">${escapar(r.categoria)}</span>
-      </div>
-      <h3>${escapar(r.name.replaceAll("-"," "))}</h3>
-      <p class="descricao">${desc}</p>
-      <div class="meta">Atualizado em ${formatarData(r.updated_at)}</div>
-      <div class="acoes">
-        ${site
-          ? `<a class="btn btn-site" href="${site.url}" target="_blank" rel="noopener">📚 Estudar Agora</a>`
-          : `<span class="btn btn-site btn-indisponivel" title="GitHub Pages não identificado">Sem site</span>`}
-        
-      </div>
-    </article>`;
-  }).join("");
-  document.getElementById("conteudo").innerHTML = `<div class="grade">${cards}</div>`;
-}
-async function iniciar(){
-  try{
-    repositorios = (await carregarTodos()).map(r=>({...r,categoria:obterCategoria(r)}));
-    document.getElementById("totalTopo").textContent = `${repositorios.length} projetos disponíveis`;
-    document.getElementById("atualizacao").textContent = `Atualizado em ${new Date().toLocaleDateString("pt-BR")}`;
-    criarFiltros(); renderizar();
-  }catch(e){
-    document.getElementById("conteudo").innerHTML = `<div class="estado">
-      <strong>Não foi possível carregar os projetos agora.</strong><br><br>
-      Verifique a conexão e atualize a página. A API pública do GitHub também pode aplicar um limite temporário de consultas.
-    </div>`;
-    document.getElementById("totalTopo").textContent = "Biblioteca de projetos";
-    console.error(e);
-  }
-}
-document.getElementById("pesquisa").addEventListener("input",e=>{termo=e.target.value;renderizar()});
-document.getElementById("limpar").onclick=()=>{
-  termo="";categoriaAtiva="Todos";document.getElementById("pesquisa").value="";
-  criarFiltros();renderizar();
-};
-iniciar();
+const USER="professormoreiracontabilidade-rgb",API=`https://api.github.com/users/${USER}/repos`;let repos=[],active="Todos",term="",deferredPrompt;
+const cats=[{name:"Todos",icon:"📚",words:[]},{name:"CFC e Questões",icon:"🎯",words:["cfc","quest","quiz","simulado","exame","suficiencia"]},{name:"Contabilidade Geral",icon:"📘",words:["contabilidade-geral","contabil","balanco","patrimonial","lancamento","demonstra"]},{name:"Auditoria",icon:"🔎",words:["auditoria","audit"]},{name:"Impairment",icon:"📉",words:["impairment","recuperabilidade","desvalorizacao","tg-01","tg01"]},{name:"Depreciação e Imobilizado",icon:"🏭",words:["depreciacao","imobilizado","cpc-27","tg-27","cpc27"]},{name:"CPC, NBC e Normas",icon:"📖",words:["cpc","nbc","norma","estrutura-conceitual"]},{name:"Perícia Contábil",icon:"⚖️",words:["pericia","perito","nbc-pp","nbc-tp"]},{name:"Tributário",icon:"🏛️",words:["tribut","imposto","reforma","ibs","cbs"]},{name:"Custos",icon:"🧮",words:["custo","custeio","margem","absorcao","variavel"]},{name:"Treinamentos",icon:"🎓",words:["treinamento","aula","curso"]},{name:"Jogos e Atividades",icon:"🎮",words:["jogo","game","tetris","puzzle","flashcard"]},{name:"Outros",icon:"📂",words:[]}];
+const norm=(s="")=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function category(r){const x=norm(`${r.name} ${r.description||""} ${(r.topics||[]).join(" ")}`);for(const c of cats.slice(1,-1))if(c.words.some(w=>x.includes(norm(w))))return c.name;return "Outros"}
+const icon=n=>cats.find(c=>c.name===n)?.icon||"📂";const esc=(s="")=>s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));const date=d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(d));
+async function load(){let page=1,all=[];while(true){const res=await fetch(`${API}?type=owner&sort=updated&direction=desc&per_page=100&page=${page}`,{headers:{Accept:"application/vnd.github+json"}});if(!res.ok)throw Error(res.status);const lot=await res.json();all.push(...lot);if(lot.length<100||page++>20)break}return all.filter(r=>!r.fork&&!r.archived&&r.name!=="INDICE-GERAL-PROFESSOR-MOREIRA")}
+function site(r){if(r.homepage&&/^https?:\/\//i.test(r.homepage))return r.homepage;if(r.has_pages)return `https://${USER}.github.io/${r.name}/`;return null}
+function filters(){const count={};cats.forEach(c=>count[c.name]=0);repos.forEach(r=>{count.Todos++;count[r.category]++});chips.innerHTML=cats.filter(c=>c.name==="Todos"||count[c.name]>0).map(c=>`<button class="chip ${c.name===active?"active":""}" data-cat="${c.name}">${c.icon} ${c.name} (${count[c.name]})</button>`).join("");document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.cat;filters();render()})}
+function render(){const t=norm(term.trim());const list=repos.filter(r=>(active==="Todos"||r.category===active)&&(!t||norm(`${r.name} ${r.description||""} ${r.category} ${(r.topics||[]).join(" ")}`).includes(t)));listTitle.textContent=active;listCount.textContent=`${list.length} projeto${list.length===1?"":"s"}`;if(!list.length){content.innerHTML='<div class="state">Nenhum projeto encontrado. Tente outra palavra.</div>';return}content.innerHTML=`<div class="grid">${list.map(r=>{const url=site(r),desc=r.description?esc(r.description):"Material interativo do Curso de Contabilidade Professor Moreira.";return `<article class="card"><div class="card-top"><div class="icon">${icon(r.category)}</div><span class="tag">${esc(r.category)}</span></div><h3>${esc(r.name.replaceAll("-"," "))}</h3><p class="desc">${desc}</p><div class="meta">Atualizado em ${date(r.updated_at)}</div><div class="action">${url?`<a class="study" href="${url}" target="_blank" rel="noopener">📚 ESTUDAR AGORA</a>`:'<span class="study disabled">Projeto em preparação</span>'}</div></article>`}).join("")}</div>`}
+async function start(){try{repos=(await load()).map(r=>({...r,category:category(r)}));totalTop.textContent=`${repos.length} projetos disponíveis`;updated.textContent=`Atualizado em ${new Date().toLocaleDateString("pt-BR")}`;filters();render()}catch(e){content.innerHTML='<div class="state"><strong>Não foi possível carregar os projetos agora.</strong><br><br>Atualize a página em alguns minutos.</div>';totalTop.textContent="Biblioteca de estudos";console.error(e)}}
+query.addEventListener("input",e=>{term=e.target.value;render()});clear.onclick=()=>{term="";active="Todos";query.value="";filters();render()};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display="block"});installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display="none"};window.addEventListener("appinstalled",()=>installBtn.style.display="none");
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));start();
 </script>
-</body>
-</html>
+</body></html>
